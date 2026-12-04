@@ -8,8 +8,8 @@ import * as d3 from 'd3'
 import colors from '/datas/colors.json'
 import wrcs from '/datas/wrcs.json'
 import rcs from '/datas/rcs.json'
-import automn from '/datas/nations.json'
-import sixNations from '/datas/6nations.json'
+import nations from '/datas/nations.json'
+import _6n from '/datas/6nations.json'
 import { DateTime } from 'luxon'
 </script>
 
@@ -57,34 +57,37 @@ export default {
       const legend = svg.append('g')
         .attr('transform', `translate(${width/2+margin.left/2},${height+margin.top+margin.bottom})`);
 
-      [ [wrcs,'blue',-370,'World cups'],
-        [automn,'orange',110,`Nations Championship`],
-        [sixNations,'red',-540,'6 Nations cups'],
-        [rcs,'green',-210,'Tri Nations / Rugby Championships'],
-      ].forEach(([serie,color,xpos,title]) => {
-        serie.forEach(e => {
-          const start = new Date(e.start.split('-').toString())
-          const end = new Date(e.end.split('-').toString())
-          svg.append('rect')
-          .attr('transform', `translate(${this.x(start)},${margin.top})`)
-          .attr('width', this.x(end)-this.x(start))
-          .attr('height', height-margin.top-margin.bottom)
-          .attr('fill',color)
-          .attr('fill-opacity',.1)
-        })
+      // [ [wrcs,'blue',-370,'World cups'],
+      //   [nations,'#000',110,`Nations Championship`],
+      //   [_6n,'red',-540,'6 Nations cups'],
+      //   [rcs,'chartreuse',-210,'Tri Nations / Rugby Championships'],
+      // ].forEach(([serie,color,xpos,title]) => {
+      //   const fillop = .07
+      //   serie.forEach(e => {
+      //     const start = new Date(e.start.split('-').toString())
+      //     const end = new Date(e.end.split('-').toString())
+      //     const now = new Date()
+      //     if (now-end>0)
+      //       svg.append('rect')
+      //       .attr('transform', `translate(${this.x(start)},${margin.top})`)
+      //       .attr('width', this.x(end)-this.x(start))
+      //       .attr('height', height-margin.top-margin.bottom)
+      //       .attr('fill',color)
+      //       .attr('fill-opacity',fillop)
+      //   })
 
-        legend.append('rect')
-          .attr('width', 40)
-          .attr('height', 20)
-          .attr('fill',color)
-          .attr('fill-opacity',.07)
-          .attr('stroke','darkgrey')
-          .attr('x',xpos)
-          .attr('y',-15)
-        legend.append('text')
-          .attr('x',xpos+50)
-          .text(title)
-      })
+      //   legend.append('rect')
+      //     .attr('width', 40)
+      //     .attr('height', 20)
+      //     .attr('fill',color)
+      //     .attr('fill-opacity',fillop)
+      //     .attr('stroke','darkgrey')
+      //     .attr('x',xpos)
+      //     .attr('y',-15)
+      //   legend.append('text')
+      //     .attr('x',xpos+50)
+      //     .text(title)
+      // })
 
       const filteredSeries = this.data.series.filter(s => s)
       const min = d3.min(filteredSeries, d => d3.min(d.values.map(v => v[this.type])))
