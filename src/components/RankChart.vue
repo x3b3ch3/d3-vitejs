@@ -8,7 +8,7 @@ import * as d3 from 'd3'
 import colors from '/datas/colors.json'
 import wrcs from '/datas/wrcs.json'
 import rcs from '/datas/rcs.json'
-import automn from '/datas/automn.json'
+import automn from '/datas/nations.json'
 import sixNations from '/datas/6nations.json'
 import { DateTime } from 'luxon'
 </script>
@@ -58,7 +58,7 @@ export default {
         .attr('transform', `translate(${width/2+margin.left/2},${height+margin.top+margin.bottom})`);
 
       [ [wrcs,'blue',-370,'World cups'],
-        [automn,'orange',110,`Coupe d'automne des nations`],
+        [automn,'orange',110,`Nations Championship`],
         [sixNations,'red',-540,'6 Nations cups'],
         [rcs,'green',-210,'Tri Nations / Rugby Championships'],
       ].forEach(([serie,color,xpos,title]) => {
@@ -70,7 +70,7 @@ export default {
           .attr('width', this.x(end)-this.x(start))
           .attr('height', height-margin.top-margin.bottom)
           .attr('fill',color)
-          .attr('fill-opacity',.07)
+          .attr('fill-opacity',.1)
         })
 
         legend.append('rect')
