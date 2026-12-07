@@ -6,27 +6,24 @@
         <tr>
           <td>Équipe</td>
           <td>Score</td>
-          <td>Dom?</td>
         </tr>
         <tr class="team-form">
           <td><select class="team1" v-model="selectedTeam1" @change="changeTeam">
             <option v-for="(value, key, index) in sortedTeams" v-bind:value="value[0]">{{ value[1].name }} ({{ value[1].abbreviation }})</option>
           </select></td>
           <td><input class="team1-score" type="number" value="0" pattern="[0-9]+" name="" @change="changeScore"></td>
-          <td><input class="team1-home home-bonus" type="checkbox" name="" @change="changeHomeBonus"></td>
         </tr>
         <tr class="team-form">
           <td><select class="team2" v-model="selectedTeam2" @change="changeTeam">
             <option v-for="(value, key, index) in sortedTeams" v-bind:value="value[0]">{{ value[1].name }} ({{ value[1].abbreviation }})</option>
           </select></td>
           <td><input class="team2-score" type="number" value="0" pattern="[0-9]+" name="" @change="changeScore"></td>
-          <td><input class="team2-home home-bonus" type="checkbox" name="" @change="changeHomeBonus"></td>
         </tr>
         <tr>
-          <td colspan="3">Coupe du monde <input class="wcup-bonus" type="checkbox" name=""></td>
+          <td colspan="2">Coupe du monde <input class="wcup-bonus" type="checkbox" name=""></td>
         </tr>
         <tr>
-          <td colspan="3"><button @click="compute">Résultats ></button> <button @click="clean">Remise à 0</button></td>
+          <td colspan="2"><button @click="compute">Résultats ></button> <button @click="clean">Remise à 0</button></td>
         </tr>
       </tbody>
     </table>
@@ -95,24 +92,11 @@ export default {
               : 'team2'
       this.match[targetTeam].score = +target.value;
     },
-    changeHomeBonus(event) {
-      const target = event.target
-      const targetTeam = target.classList.contains('team1-home')
-              ? 'team2'
-              : 'team1';
-      document.querySelector(`.${targetTeam}-home`).checked=false;
-    },
     compute() {
-      const has_home_bonus = document.querySelector('.home-bonus:checked');
-      const home_bonus = !has_home_bonus
-                          ? 0
-                          : has_home_bonus.classList.contains('team1-home')
-                            ? 3
-                            : -3;
       const wcup_bonus = document.querySelector('.wcup-bonus:checked')
                           ? 2
                           : 1;
-      const diffPts = this.clamp(this.match.team1.pts + home_bonus - this.match.team2.pts, -10, 10);
+      const diffPts = this.clamp(this.match.team1.pts - this.match.team2.pts, -10, 10);
       const diffScore = this.match.team1.score - this.match.team2.score
       let coeff = Math.abs(diffScore) > 15 ? 1.5 : 1;
       const uTeams = Object.entries(teams).filter(d => d[1].pos)
@@ -207,7 +191,7 @@ export default {
         font-size     : 11pt
         color         : #2c3e50
       select
-        width         : 120px
+        width         : 186px
         color         : #2c3e50
 
       input[type='number']
